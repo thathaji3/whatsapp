@@ -1,0 +1,185 @@
+/* status.module.scss */
+
+// --- Variables ---
+$app-primary: #00a884;     // WhatsApp Green
+$app-bg-light: #f0f2f5;    // Search Bar/Input Background
+$app-white: #ffffff;
+$app-border: #e9edef;
+$text-dark: #111b21;
+$text-light: #667781;
+$status-bg-right: #f7f9fa; // Very light background for status panel
+
+// Status Ring Colors
+$unviewed-ring: $app-primary;
+$viewed-ring: #ccc;
+
+// --- 1. Main Layout Container ---
+.statusPage {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    max-width: 1628px;
+   margin-top: 3.3rem;
+   margin-left:3.5rem;
+    background-color: $app-bg-light;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+// --- 2. Left Panel: Status List (Fixed Width) ---
+.statusListPanel {
+    width: 380px; 
+    min-width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: $app-white;
+    border-right: 1px solid $app-border;
+    overflow-y: hidden;
+}
+
+/* List Header */
+.listHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid $app-border;
+
+    .listTitle { font-size: 1.25rem; font-weight: 500; color: $text-dark; margin: 0; }
+    .listActions { display: flex; gap: 20px; color: $text-light; }
+    .listIcon { cursor: pointer; font-size: 1.3rem; &:hover { color: $app-primary; } }
+}
+
+/* Status List Item Styling */
+.statusItem {
+    display: flex; 
+    align-items: center;
+    padding: 10px 15px; 
+    cursor: pointer; 
+    transition: background-color 0.1s;
+
+    &:hover { background-color: $app-bg-light; }
+
+    .avatarWrapper {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2px; // Space for the ring
+        margin-right: 15px;
+        
+    }
+
+    /* Status Ring Styles */
+    .unviewedRing { 
+        border: 2px solid $unviewed-ring; 
+        border-radius: 50%;
+    }
+    .viewedRing { 
+        border: 2px solid $viewed-ring; 
+        border-radius: 50%;
+    }
+    
+    .avatar { 
+        width: 48px; 
+        height: 48px; 
+        border-radius: 50%; 
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        font-size: 0.9rem; 
+        color: $app-white; 
+        font-weight: 600;
+        overflow: hidden; 
+        flex-shrink: 0;
+    }
+
+    .addIcon {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background-color: $app-primary;
+        color: $app-white;
+        border-radius: 50%;
+        width: 16px;
+        height: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.2rem;
+        font-weight: bold;
+        line-height: 1;
+        border: 2px solid $app-white; /* White border to separate from avatar */
+    }
+
+    .statusDetails { flex-grow: 1; min-width: 0; }
+    .statusName { font-weight: 500; font-size: 1rem; color: $text-dark; margin: 0; }
+    .statusTime { font-size: 0.8rem; color: $text-light; margin: 0; }
+}
+
+/* Status List Scroll Area */
+.statusListScroll { overflow-y: auto; flex-grow: 1; }
+
+/* Section Header (Recent/Viewed updates) */
+.sectionHeader {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: $text-light;
+    text-transform: uppercase;
+    padding: 15px 25px 5px 25px;
+    background-color: $app-bg-light;
+}
+
+/* Status Footer/Privacy Notice */
+.statusFooter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    border-top: 1px solid $app-border;
+
+    .lockIcon { color: $text-light; font-size: 0.9rem; margin-right: 10px; }
+    p { font-size: 0.8rem; color: $text-light; margin: 0; text-align: center; }
+}
+
+// --- 3. Right Panel: Status Side (Side Panel) ---
+.statusSidePanel {
+    flex-grow: 1;
+    background-color: $status-bg-right;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Empty State (similar to the Chats page empty state) */
+.emptyContainer {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+
+    .searchIcon { 
+        font-size: 4rem; 
+        color: $text-light; 
+        opacity: 0.2; 
+        margin-bottom: 20px; 
+    }
+    p { color: $text-light; font-size: 0.9rem; margin: 5px 0 30px 0; }
+
+    .encryptionInfo {
+        position: absolute;
+        bottom: 30px;
+        display: flex;
+        align-items: center;
+        color: $text-light;
+
+        .lockIconSmall {
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+        p { font-size: 0.75rem; margin: 0; }
+    }
+}

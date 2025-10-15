@@ -1,0 +1,158 @@
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background-color: rgba(238, 232, 232, 0.3);
+  display: flex; justify-content: center; align-items: center;
+  margin-left: 4rem;
+  
+  // z-index: 10;
+}
+
+.container {
+  width: 750px;
+  height: 480px;
+  background: #fff;
+  border-radius: 12px;
+  display: flex;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: #f7f8fa;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: 0.2s;
+  color: #333;
+  font-size: 15px;
+  border-left: 4px solid transparent;
+
+  &:hover {
+    background-color: #e9f3ff;
+    color: #0078ff;
+  }
+}
+
+.active {
+  background-color: #e8f5e9;
+  color: #25d366;
+  border-left: 4px solid #25d366;
+}
+
+.icon {
+  font-size: 18px;
+}
+
+.mainPanel {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+}
+
+.panel {
+  h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    color: #222;
+  }
+}
+
+.option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+
+  span {
+    font-size: 15px;
+  }
+
+  select {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+}
+
+/* Switch toggle like WhatsApp */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  border-radius: 34px;
+  transition: 0.3s;
+
+  &::before {
+    position: absolute;
+    content: "";
+    height: 14px; width: 14px;
+    left: 3px; bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.3s;
+  }
+}
+
+input:checked + .slider {
+  background-color: #25d366;
+}
+
+input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+/* Profile section */
+.profileCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .profilePic {
+    width: 80px;
+    height: 80px;
+    background: #d9d9d9;
+    border-radius: 50%;
+  }
+
+  input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+  }
+}
+
+
+
+
+
+
+
+
+

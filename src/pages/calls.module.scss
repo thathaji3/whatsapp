@@ -1,0 +1,213 @@
+
+
+// WhatsApp-like Colors
+$whatsapp-green: #25D366;
+$whatsapp-light-gray: #f0f2f5;
+$whatsapp-white: #ffffff;
+$whatsapp-border: rgba(0, 0, 0, 0.1);
+$whatsapp-bg-right: #eae6df;
+$outgoing-color: #f66d48; // Reddish for outgoing/missed
+$incoming-color: $whatsapp-green;
+
+.window {
+    display: flex;
+    height: 100vh;
+    background-color: $whatsapp-light-gray;
+    margin-left: 5rem;
+    margin-top: 3rem;
+}
+
+/* Left Pane (List of Calls) */
+.leftPane {
+    width: 30%;
+    min-width: 320px; /* Ensure a minimum width */
+    background-color: $whatsapp-white;
+    border-right: 1px solid $whatsapp-border;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    padding: 1rem;
+    border-bottom: 1px solid $whatsapp-border;
+    h2 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 1.3rem;
+    }
+}
+
+/* Search Bar (Updated) */
+.searchContainer {
+    padding: 0.5rem 1rem;
+    
+    .searchBar {
+        display: flex;
+        align-items: center;
+        background-color: $whatsapp-light-gray;
+        border-radius: 20px;
+        padding: 0.4rem 1rem;
+
+        .searchIcon {
+            color: gray;
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.2rem 0;
+            border: none;
+            outline: none;
+            background-color: transparent;
+            font-size: 0.9rem;
+        }
+    }
+}
+
+/* Call List */
+.callList {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 0.5rem;
+}
+
+.noResults {
+    padding: 1rem;
+    text-align: center;
+    color: gray;
+}
+
+.callItem {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    border-bottom: 1px solid #f0f0f0;
+
+    &:hover {
+        background-color: #f5f6f6;
+    }
+
+    &.activeCall {
+        background-color: #ebebeb; /* Slight dark background for selected item */
+    }
+
+    .avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        margin-right: 1rem;
+    }
+
+    .callInfo {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+
+        .name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .time {
+            font-size: 0.85rem;
+            color: gray;
+        }
+    }
+
+    .statusIcons {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        .incoming {
+            color: $incoming-color;
+            font-size: 0.8rem;
+        }
+
+        .outgoing {
+            color: $outgoing-color;
+            font-size: 0.8rem;
+        }
+
+        .callTypeIcon {
+            font-size: 1.1rem;
+            color: $incoming-color; /* Call icon remains green */
+        }
+    }
+}
+
+/* Right Pane */
+.rightPane {
+    flex: 1;
+    background-color: $whatsapp-bg-right;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+/* Empty State (Unselected) */
+.emptyState {
+    text-align: center;
+
+    h3 {
+        margin-top: 1rem;
+        font-size: 1.2rem;
+    }
+
+    p {
+        color: gray;
+        font-size: 0.9rem;
+    }
+}
+
+/* Details Content (Selected Call) */
+.detailsContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+    background-color: $whatsapp-white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+    .detailAvatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        margin-bottom: 1rem;
+    }
+
+    h2 {
+        margin: 0 0 10px 0;
+        font-size: 1.8rem;
+    }
+
+    p {
+        margin: 5px 0;
+        color: #555;
+    }
+
+    .callNowButton {
+        margin-top: 20px;
+        background-color: $whatsapp-green;
+        color: $whatsapp-white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: darken($whatsapp-green, 5%);
+        }
+    }
+}

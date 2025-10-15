@@ -1,0 +1,362 @@
+
+// --- VARIABLES ---
+$app-primary: #00a884;     // WhatsApp Green
+$app-bg-light: #f0f2f5;    // Background for input/search
+$app-white: #ffffff;
+$app-border: #e9edef;
+$text-dark: #111b21;
+$text-light: #667781;
+$unread-bg: #25d366;       // Green for unread count
+$status-blue: #53bdeb;     // Blue for read checkmark
+$bg-right-pane: #eae6df;   // Light background for chat area
+$bubble-received: #ffffff;
+$bubble-sent: #d9fdd3;
+$input-bg: $app-bg-light;  // Input bar background
+
+
+// --- 1. MAIN CONTAINER ---
+.whatsappContainer {
+    display: flex;
+    height: calc(100vh - 60px);
+    width: calc(100% - 60px);
+    max-width: 100%;
+    margin-top: 3.3rem;
+    margin-left: 3.5rem;
+    background-color: $app-bg-light;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+
+// --- 2. LEFT PANEL (CHAT LIST) ---
+.chatListPanel {
+    width: 380px; 
+    min-width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: $app-white;
+    border-right: 1px solid $app-border;
+    position: fixed;             // FIXED LEFT PANEL
+    left: 3.5rem;                // Align with main layout
+    top: 3.2rem;
+    bottom: 0;
+    height: calc(100vh - 3.5rem);
+    overflow: hidden;
+}
+
+/* List Header */
+.listHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid $app-border;
+
+    .listTitle { 
+        font-size: 1.25rem; 
+        font-weight: 500; 
+        color: $text-dark; 
+        margin: 0; 
+    }
+    .listActions { 
+        display: flex; 
+        gap: 20px; 
+        color: $text-light; 
+    }
+    .listIcon { 
+        cursor: pointer; 
+        font-size: 1.3rem; 
+        &:hover { color: $app-primary; } 
+    }
+}
+
+/* Search Bar */
+.searchContainer {
+    padding: 10px 15px;
+    border-bottom: 1px solid $app-border;
+
+    .searchInputWrapper {
+        display: flex; 
+        align-items: center; 
+        background-color: $app-bg-light;
+        border-radius: 8px; 
+        padding: 8px 10px;
+    }
+
+    .searchIcon, .filterIcon { 
+        color: $text-light; 
+        font-size: 0.9rem; 
+        margin: 0 5px; 
+    }
+
+    .searchInput { 
+        flex-grow: 1; 
+        border: none; 
+        outline: none; 
+        background: transparent; 
+        font-size: 0.95rem; 
+        padding: 0 5px; 
+        &::placeholder { color: $text-light; } 
+    }
+}
+
+/* Chat List */
+.chatListScroll {
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.chatItem {
+    display: flex; 
+    padding: 10px 15px; 
+    cursor: pointer; 
+    border-bottom: 1px solid #f0f0f0; 
+    transition: background-color 0.1s;
+
+    &:hover { background-color: $app-bg-light; }
+    &.selected { background-color: #ebebeb; }
+
+    .avatar { 
+        width: 48px; 
+        height: 48px; 
+        border-radius: 50%; 
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        font-size: 0.9rem; 
+        color: $app-white; 
+        font-weight: 600; 
+        margin-right: 15px; 
+        flex-shrink: 0; 
+    }
+
+    .chatDetails { flex-grow: 1; min-width: 0; padding-top: 3px; }
+
+    .line1 { display: flex; justify-content: space-between; margin-bottom: 2px; }
+
+    .chatName { 
+        font-weight: 500; 
+        font-size: 1rem; 
+        color: $text-dark; 
+        margin: 0; 
+        overflow: hidden; 
+        text-overflow: ellipsis; 
+        white-space: nowrap; 
+    }
+
+    .chatTime { 
+        font-size: 0.75rem; 
+        color: $text-light; 
+        margin: 0; 
+        flex-shrink: 0; 
+    }
+
+    .line2 { 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+    }
+
+    .lastMessage { 
+        font-size: 0.9rem; 
+        color: $text-light; 
+        margin: 0; 
+        overflow: hidden; 
+        text-overflow: ellipsis; 
+        white-space: nowrap; 
+        flex-grow: 1; 
+        display: flex; 
+        align-items: center; 
+    }
+
+    .readIcon { color: $status-blue; font-size: 0.8rem; margin-right: 5px; }
+    .sentIcon { color: $text-light; font-size: 0.8rem; margin-right: 5px; }
+    .unreadCount { 
+        background-color: $unread-bg; 
+        color: $app-white; 
+        font-size: 0.75rem; 
+        font-weight: bold; 
+        padding: 2px 6px; 
+        border-radius: 12px; 
+        margin-left: 10px; 
+        flex-shrink: 0; 
+    }
+}
+
+.noResults { 
+    padding: 20px; 
+    text-align: center; 
+    color: $text-light; 
+}
+
+
+// --- 3. RIGHT PANEL (CHAT WINDOW) ---
+.chatDetailsPanel {
+    flex-grow: 1;
+    display: flex;
+    position: fixed;
+    width:78rem;
+    // top: 0;
+    height:53rem;
+    flex-direction: column;
+    margin-left: 380px; // push right to make space for fixed left panel
+}
+
+/* Empty State */
+.emptyContainer {
+    flex-grow: 1; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center;
+    text-align: center; 
+    background-color: $bg-right-pane;
+
+    .whatsappIcon { 
+        font-size: 5rem; 
+        color: $text-light; 
+        opacity: 0.2; 
+        margin-bottom: 20px; 
+    }
+
+    h2 { 
+        font-size: 1.8rem; 
+        font-weight: 300; 
+        color: $text-light; 
+        margin-bottom: 10px; 
+    }
+
+    p { 
+        color: $text-light; 
+        font-size: 0.9rem; 
+        margin: 5px 0; 
+    }
+
+    .footer { 
+        border-top: 1px solid rgba(0, 0, 0, 0.05); 
+        padding-top: 15px; 
+        margin-top: 15px; 
+    }
+}
+
+/* Chat View Container */
+.chatContainer {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: $bg-right-pane;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Chat Header (Fixed) */
+.chatHeader {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 10px 15px;
+    background-color: $app-white; 
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    .headerInfo { display: flex; align-items: center; }
+
+    .avatar { 
+        width: 40px; 
+        height: 40px; 
+        border-radius: 50%; 
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        font-size: 0.8rem; 
+        color: $app-white; 
+        font-weight: 600; 
+        margin-right: 10px; 
+    }
+
+    .name { font-size: 1.1rem; font-weight: 500; margin: 0; }
+    .status { font-size: 0.75rem; color: $text-light; margin: 0; }
+
+    .headerActions { display: flex; gap: 15px; }
+    .icon { font-size: 1.4rem; color: $text-light; cursor: pointer; }
+}
+
+/* Message Area (Scrollable) */
+.messageArea {
+    flex-grow: 1; 
+    padding: 20px 80px; 
+    overflow-y: auto; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 8px;
+}
+
+/* Message Bubbles */
+.messageBubble {
+    max-width: 60%; 
+    padding: 8px 12px 6px 12px; 
+    border-radius: 8px; 
+    box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.1);
+    position: relative;
+
+    .messageText { font-size: 0.95rem; margin: 0; }
+
+    .messageFooter {
+        display: flex; 
+        justify-content: flex-end; 
+        align-items: center; 
+        margin-top: 4px;
+
+        .messageTime { font-size: 0.65rem; color: rgba(0, 0, 0, 0.4); margin-right: 4px; }
+        .readIcon { font-size: 0.65rem; color: $status-blue; }
+    }
+}
+
+.received { 
+    align-self: flex-start; 
+    background-color: $bubble-received; 
+    border-top-left-radius: 0; 
+}
+
+.sent { 
+    align-self: flex-end; 
+    background-color: $bubble-sent; 
+    border-top-right-radius: 0; 
+}
+
+
+/* Input Footer */
+.chatFooter {
+    display: flex; 
+    align-items: center; 
+    padding: 10px 20px; 
+    background-color: $input-bg; 
+    border-top: 1px solid $app-border;
+    position: sticky;
+    bottom: 0;
+
+    .footerIcon { 
+        font-size: 1.5rem; 
+        color: $text-light; 
+        cursor: pointer; 
+        margin: 0 10px; 
+        transition: color 0.2s;
+        &:hover { color: $app-primary; }
+    }
+
+    .messageInput { 
+        flex-grow: 1; 
+        padding: 10px 15px; 
+        border-radius: 20px; 
+        border: none; 
+        outline: none; 
+        font-size: 0.95rem; 
+        background-color: $app-white; 
+    }
+}
+
+
